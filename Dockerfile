@@ -19,6 +19,9 @@ FROM oven/bun:1.4.5-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
+# Keep Alpine security fixes current between upstream Bun image releases.
+RUN apk upgrade --no-cache
+
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
 COPY package.json server.js static-file.js security-headers.js migrate.mjs ./
